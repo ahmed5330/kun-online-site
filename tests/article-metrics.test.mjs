@@ -21,3 +21,16 @@ test('fails closed on missing, duplicate or invalid schemas',()=>{
  assert.throws(()=>synchronizeArticleMetrics('<script type="application/ld+json">{</script>',100));
  assert.throws(()=>synchronizeArticleMetrics(schema({'@type':'BlogPosting'}),0));
 });
+
+test('visible reading label matches schema and does not change editorial text',()=>{
+ const original='<div class="art-meta"><span>📅 __PUBLICATION_DATE_AR__</span><span>⏱️ 13 دقيقة قراءة</span></div>'+
+  '<article><p>⏱️ 13 دقيقة قراءة</p></article>'+
+  schema({'@type':'BlogPosting',timeRequired:'PT10M',wordCount:1738});
+ const normalized=synchronizeArticleMetrics(original,1738);
+ assert.ok(normalized.includes('<span>⏱️ 11 دقيقة قراءة</span>'));
+ assert.ok(normalized.includes('<article><p>⏱️ 13 دقيقة قراءة</p></article>'));
+ assert.ok(normalized.includes('__PUBLICATION_DATE_AR__'));
+ assert.ok(normalized.includes('"timeRequired": "PT11M"'));
+ assert.equal(synchronizeArticleMetrics(normalized,1738),normalized);
+ assert.ok(synchronizeArticleMetrics(original,1600).includes('<span>⏱️ 10 دقائق قراءة</span>'));
+});

@@ -11,5 +11,14 @@ export function synchronizeArticleMetrics(html,words){
   return '<script type="application/ld+json">'+JSON.stringify(data,null,2)+'</script>';
  });
  if(found!==1)throw Error('Expected exactly one BlogPosting schema');
- return result;
+ // The visible header must agree with the registry and BlogPosting fields.
+ // Only normalize the known metadata span before the article body; preserve editorial copy.
+ const articleStart=result.search(/<article\b/i);
+ const headerEnd=articleStart<0?result.length:articleStart;
+ const unit=minutes>=3&&minutes<=10?'دقائق':'دقيقة';
+ const header=result.slice(0,headerEnd).replace(/<div class="art-meta">[\s\S]*?<\/div>/g,block=>
+  block.replace(/<span>⏱️\s*\d+\s+(?:دقيقة|دقائق)\s+قراءة<\/span>/g,
+   '<span>⏱️ '+minutes+' '+unit+' قراءة</span>')
+ );
+ return header+result.slice(headerEnd);
 }
