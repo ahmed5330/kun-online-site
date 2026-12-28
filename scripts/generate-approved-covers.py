@@ -31,20 +31,37 @@ PALETTE = {
     "ops": ((98, 218, 188), (27, 78, 82)),
 }
 
-def font_file():
+def font_contains(path, text):
+    """Check actual glyph coverage using fontconfig, before shaping."""
+    try:
+        charset = subprocess.check_output(
+            ["fc-query", "-f", "%{charset}", str(path)], text=True
+        ).strip()
+        ranges = []
+        for token in charset.split():
+            parts = token.split("-")
+            ranges.append((int(parts[0], 16), int(parts[-1], 16)))
+        return all(any(lo <= ord(ch) <= hi for lo, hi in ranges)
+                   for ch in set(text) if not ch.isspace())
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return False
+
+
+def font_file(required_text="كن أونلاين | ABC 123"):
     explicit = os.getenv("EDITORIAL_ARABIC_FONT")
-    if explicit and Path(explicit).is_file():
-        return explicit
-    for name in ("Noto Sans Arabic:style=Bold", "Noto Kufi Arabic:style=Bold"):
+    candidates = [explicit] if explicit else []
+    for name in ("Noto Sans Arabic:style=Bold", "Noto Kufi Arabic:style=Bold", "DejaVu Sans:style=Bold"):
         try:
-            result = subprocess.check_output(
+            candidates.append(subprocess.check_output(
                 ["fc-match", "-f", "%{file}", name], text=True
-            ).strip()
-            if result and Path(result).is_file():
-                return result
+            ).strip())
         except (OSError, subprocess.CalledProcessError):
             pass
-    raise RuntimeError("Noto Arabic font is required for editorial covers")
+    for result in dict.fromkeys(candidates):
+        if result and Path(result).is_file() and font_contains(result, required_text):
+            return result
+    raise RuntimeError("A font covering every Arabic/Latin headline and brand glyph is required")
+
 
 def require_raqm():
     if not features.check("raqm"):
@@ -84,6 +101,17 @@ def cover_topic(meta):
     """Choose relevant, face-free pictograms from editorial subject and category."""
     slug = str(meta.get("slug", "")).lower()
     category = str(meta.get("category", "store")).lower()
+    # Explicitly distinguish common editorial topics before broad keywords.
+    if "dashboard" in slug or "kpis" in slug:
+        return "dashboard"
+    if "brand-name" in slug:
+        return "brand-name"
+    if "branding-beyond-logo" in slug:
+        return "identity"
+    if "unique-value-proposition" in slug:
+        return "value"
+    if "platform" in slug or "shopify-vs-woocommerce" in slug:
+        return "platform"
     if any(word in slug for word in ("lifetime", "ltv", "retention", "repeat-purchase")):
         return "retention"
     if any(word in slug for word in ("profit", "cost", "budget", "price", "finance")):
@@ -105,7 +133,54 @@ def cover_topic(meta):
 def draw_motif(draw, category, accent):
     """Subtle category-specific abstract chart, no unverified data or text."""
     pale = tuple(max(0, min(255, round(x * .53))) for x in accent)
-    if category == "finance":
+    if category == "dashboard":
+        draw.rounded_rectangle((111,300,370,474),radius=15,fill=(14,48,63),outline=accent,width=4)
+        draw.line((132,330,348,330),fill=pale,width=4)
+        for x in (135,247):
+            draw.rounded_rectangle((x,346,x+97,382),radius=7,outline=pale,width=3)
+            draw.line((x+12,364,x+49,364),fill=accent,width=3)
+        for i,h in enumerate((26,42,33,57)):
+            xx=133+i*35
+            draw.rounded_rectangle((xx,450-h,xx+23,450),radius=4,fill=pale)
+        draw.line(((279,440),(301,418),(320,430),(345,403)),fill=accent,width=5,joint="curve")
+    elif category == "brand-name":
+        for x,y in ((116,320),(204,339),(164,402)):
+            draw.rounded_rectangle((x,y,x+100,y+48),radius=7,fill=(14,48,63),outline=pale,width=3)
+            draw.line((x+14,y+17,x+78,y+17),fill=accent,width=4)
+            draw.line((x+14,y+31,x+58,y+31),fill=pale,width=3)
+        draw.ellipse((274,383,334,443),outline=accent,width=6)
+        draw.line((325,433,354,462),fill=accent,width=7)
+        draw.line(((181,427),(192,438),(212,417)),fill=accent,width=5,joint="curve")
+    elif category == "identity":
+        cx,cy=241,386
+        for x,y in ((126,315),(286,315),(126,420),(286,420)):
+            draw.line((cx,cy,x+38,y+20),fill=pale,width=3)
+            draw.rounded_rectangle((x,y,x+76,y+40),radius=7,fill=(14,48,63),outline=pale,width=3)
+            draw.line((x+14,y+13,x+62,y+13),fill=accent,width=3)
+            draw.line((x+14,y+26,x+47,y+26),fill=pale,width=3)
+        draw.ellipse((201,346,281,426),fill=(14,48,63),outline=accent,width=4)
+        draw.polygon(((241,357),(267,386),(241,415),(215,386)),outline=accent,width=4)
+    elif category == "value":
+        for i,(x,y) in enumerate(((119,330),(222,330),(119,408),(222,408))):
+            draw.rounded_rectangle((x,y,x+91,y+59),radius=8,fill=(14,48,63),outline=accent if i==0 else pale,width=3)
+            draw.line((x+13,y+17,x+76,y+17),fill=accent,width=4)
+            draw.line((x+13,y+34,x+64,y+34),fill=pale,width=3)
+            draw.line((x+13,y+45,x+49,y+45),fill=pale,width=2)
+        draw.line((211,360,222,360),fill=pale,width=3)
+        draw.line((211,438,222,438),fill=pale,width=3)
+        draw.line((164,390,164,408),fill=pale,width=3)
+        draw.line((267,390,267,408),fill=pale,width=3)
+    elif category == "platform":
+        for i,x in enumerate((112,200,288)):
+            y=329
+            draw.rounded_rectangle((x,y,x+74,y+125),radius=7,fill=(14,48,63),outline=pale,width=3)
+            draw.polygon(((x+7,y+27),(x+18,y+11),(x+56,y+11),(x+67,y+27)),outline=accent,width=3)
+            draw.rectangle((x+13,y+30,x+61,y+61),outline=pale,width=2)
+            draw.line((x+13,y+77,x+61,y+77),fill=accent,width=3)
+            draw.line((x+13,y+94,x+51,y+94),fill=pale,width=3)
+            draw.ellipse((x+13,y+104,x+22,y+113),fill=accent)
+            draw.line((x+29,y+109,x+61,y+109),fill=pale,width=2)
+    elif category == "finance":
         for i, h in enumerate((76, 118, 170, 130)):
             x = 120 + 62 * i
             draw.rounded_rectangle((x, 467-h, x+37, 467), radius=7,
@@ -210,6 +285,45 @@ def ensure_responsive_variants(png_path):
         print("RESPONSIVE COVER BACKFILL:", png_path.name, ", ".join(created))
     return created
 
+# Reserve disjoint design zones for the subject artwork and the headline.
+TITLE_RIGHT = 1080
+TITLE_LEFT = 405
+TITLE_TOP = 205
+TITLE_BOTTOM = 508
+
+
+def fit_headline(draw, headline, fontpath):
+    """Use the actual shaped glyph boxes, not estimated font heights."""
+    for size in range(76, 37, -2):
+        font = get_font(fontpath, size)
+        try:
+            lines = wrap_title(draw, headline, font, TITLE_RIGHT - TITLE_LEFT)
+        except ValueError:
+            continue
+        if len(lines) > 4:
+            continue
+        boxes = [draw.textbbox((0, 0), line, font=font, anchor="rt", **RTL_KW)
+                 for line in lines]
+        heights = [box[3] - box[1] for box in boxes]
+        gap = max(10, round(size * .20))
+        total = sum(heights) + gap * (len(lines) - 1)
+        if total > TITLE_BOTTOM - TITLE_TOP or any(box[0] + TITLE_RIGHT < TITLE_LEFT for box in boxes):
+            continue
+        y = TITLE_TOP + (TITLE_BOTTOM - TITLE_TOP - total) // 2
+        positions = []
+        for box, height in zip(boxes, heights):
+            row_y = y - box[1]
+            actual = (box[0] + TITLE_RIGHT, box[1] + row_y, box[2] + TITLE_RIGHT, box[3] + row_y)
+            if not (TITLE_LEFT <= actual[0] <= actual[2] <= TITLE_RIGHT + 2 and
+                    TITLE_TOP <= actual[1] <= actual[3] <= TITLE_BOTTOM):
+                break
+            positions.append((TITLE_RIGHT, row_y, actual))
+            y += height + gap
+        if len(positions) == len(lines):
+            return font, lines, positions
+    raise ValueError("Cover headline cannot fit in reserved title zone")
+
+
 def generate(meta, overwrite=False):
     require_raqm()
     name = str(meta["slug"])
@@ -236,36 +350,23 @@ def generate(meta, overwrite=False):
     draw.rounded_rectangle((78,75,1123,160),radius=13,fill=(16,47,63))
     draw_motif(draw,cover_topic(meta),accent)
 
-    fontpath = font_file()
-    brand = get_font(fontpath, 29)
-    draw.text((1080,102), "كن أونلاين  |  دليلك للتجارة الإلكترونية",
-              font=brand,fill=(229,241,238),anchor="ra",**RTL_KW)
+    brand_text = "كن أونلاين | دليلك للتجارة الإلكترونية"
+    label_text = "معلومات عملية تساعدك على اتخاذ قرار أفضل"
+    headline = str(meta["title"]).strip()
+    fontpath = font_file(brand_text + headline + label_text)
+    brand = get_font(fontpath, 27)
+    draw.text((1080,118), brand_text, font=brand,
+              fill=(229,241,238),anchor="rm",**RTL_KW)
     draw.rounded_rectangle((1020,176,1080,183),radius=3,fill=accent)
 
-    headline = str(meta["title"]).strip()
-    chosen = None
-    for size in range(74,43,-2):
-        f = get_font(fontpath,size)
-        ls = wrap_title(draw,headline,f,935)
-        if len(ls) <= 3 and all(text_width(draw,line,f) <= 935 for line in ls) and ((len(ls)-1)*int(size*1.45) + size*1.12 <= 315):
-            chosen = (f,ls,size)
-            break
-    if not chosen:
-        raise ValueError("Cover title cannot fit in three lines: " + name)
-    font, lines, sz = chosen
-    line_step = int(sz*1.45)
-    block_height = line_step*(len(lines)-1) + sz*1.12
-    y = round(208+(315-block_height)/2)
-    for line in lines:
-        draw.text((1080,y),line,font=font,fill=(248,252,255),anchor="ra",**RTL_KW)
-        y += line_step
-    if (y - line_step + sz*1.12) > 526:
-        raise ValueError("Title overflows footer: " + name)
+    font, lines, positions = fit_headline(draw, headline, fontpath)
+    for line, (x, y, _) in zip(lines, positions):
+        draw.text((x,y),line,font=font,fill=(248,252,255),anchor="rt",**RTL_KW)
 
-    label_font = get_font(fontpath, 27)
-    draw.rounded_rectangle((760,531,1081,543),radius=5,fill=accent)
-    draw.text((1080,562), "معلومات عملية تساعدك على اتخاذ قرار أفضل",
-              font=label_font,fill=(184,207,219),anchor="ra",**RTL_KW)
+    label_font = get_font(fontpath, 25)
+    draw.rounded_rectangle((760,531,1081,540),radius=4,fill=accent)
+    draw.text((1080,559), label_text, font=label_font,
+              fill=(184,207,219),anchor="rm",**RTL_KW)
 
     IMAGES.mkdir(parents=True,exist_ok=True)
     canvas.save(target,optimize=True)
