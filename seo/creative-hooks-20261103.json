@@ -29,7 +29,7 @@
       "hook": "العميل الجديد بيكلفك كام؟",
       "subline": "احسبها قبل زيادة الإعلان",
       "art": "Ad ticket and calculator feeding into one delivered order box",
-      "alt": "إعلان وآلة حساب وطرد طلب متصلون لتوضيح حساب تكلفة اكتساب العميل",
+      "alt": "مخطط اتجاه وسهم يصل إلى طرد طلب بعلامة تحقق لتوضيح تكلفة اكتساب العميل",
       "seoTitle": "تكلفة اكتساب العميل CAC: بتدفع كام عشان تكسب عميل حقيقي؟"
     },
     {
@@ -180,7 +180,7 @@
       "seoTitle": "الشحن والتحصيل COD والمرتجعات: مطابقة الأرقام خطوة بخطوة",
       "canonicalImage": "blog/images/cod-shipping-returns-reconciliation.png",
       "canonicalSVG": "blog/images/cod-shipping-returns-reconciliation.svg",
-      "alt": "طرد شحن وفاتورة تحصيل وطرد مرتجع لتوضيح تسوية الدفع عند الاستلام"
+      "alt": "ثلاث بطاقات فيها طرد شحن ومحفظة وإيصال متصلة بأسهم لتوضيح مطابقة الشحن والتحصيل"
     },
     {
       "slug": "inventory-barcode-bundle-tracking",
@@ -200,7 +200,7 @@
       "seoTitle": "نسبة تأكيد وتسليم الطلبات: طريقة الحساب الصحيحة",
       "canonicalImage": "blog/images/order-confirmation-delivery-rate.png",
       "canonicalSVG": "blog/images/order-confirmation-delivery-rate.svg",
-      "alt": "تسلسل بطاقة طلب ثم اتصال التأكيد ثم طرد التسليم"
+      "alt": "ثلاث بطاقات فيها سلة تسوق وهاتف وعلامة تحقق توضح انتقال الطلب من التأكيد إلى التسليم"
     },
     {
       "slug": "real-cost-per-delivered-order",
