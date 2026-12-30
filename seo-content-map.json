@@ -9,12 +9,12 @@
     "version": 2
   },
   "progress": {
-    "articles_published": 30,
-    "articles_remaining": 70,
+    "articles_published": 31,
+    "articles_remaining": 69,
     "current_article": null,
-    "next_article": 30,
-    "project_completion_percentage": 30,
-    "last_published_date": "2026-11-16",
+    "next_article": 31,
+    "project_completion_percentage": 31,
+    "last_published_date": "2026-12-30",
     "last_run_date": null
   },
   "chapters": [
@@ -1077,6 +1077,7 @@
         "https://kun-online.com/blog/break-even-roas-ecommerce",
         "https://kun-online.com/blog/customer-lifetime-value-ltv-ecommerce",
         "https://kun-online.com/blog/ecommerce-complete-journey-guide",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis",
         "https://kun-online.com/blog/ecommerce-product-price-strategy",
         "https://kun-online.com/blog/essential-ecommerce-glossary",
         "https://kun-online.com/blog/product-profitability-before-launch",
@@ -1091,6 +1092,7 @@
         "https://kun-online.com/blog/cash-flow-working-capital-ecommerce",
         "https://kun-online.com/blog/customer-lifetime-value-ltv-ecommerce",
         "https://kun-online.com/blog/discount-vs-bundle-profit-ecommerce",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis",
         "https://kun-online.com/blog/ecommerce-product-price-strategy",
         "https://kun-online.com/blog/product-profitability-before-launch",
         "https://kun-online.com/blog/roas-vs-profit-ecommerce",
@@ -1140,6 +1142,7 @@
         "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
         "https://kun-online.com/blog/customer-lifetime-value-ltv-ecommerce",
         "https://kun-online.com/blog/discount-vs-bundle-profit-ecommerce",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis",
         "https://kun-online.com/blog/ecommerce-product-price-strategy",
         "https://kun-online.com/blog/roas-vs-profit-ecommerce",
         "https://kun-online.com/blog/sales-price-vs-real-ecommerce-profit"
@@ -1183,6 +1186,7 @@
       "internal_links_in": [
         "https://kun-online.com/blog/average-order-value-aov-ecommerce",
         "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis",
         "https://kun-online.com/blog/roas-vs-profit-ecommerce",
         "https://kun-online.com/blog/sales-price-vs-real-ecommerce-profit"
       ],
@@ -1218,6 +1222,7 @@
         "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
         "https://kun-online.com/blog/customer-lifetime-value-ltv-ecommerce",
         "https://kun-online.com/blog/ecommerce-complete-journey-guide",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis",
         "https://kun-online.com/blog/essential-ecommerce-glossary",
         "https://kun-online.com/blog/order-confirmation-delivery-rate",
         "https://kun-online.com/blog/real-cost-per-delivered-order",
@@ -1228,7 +1233,8 @@
         "https://kun-online.com/blog/cash-flow-working-capital-ecommerce",
         "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
         "https://kun-online.com/blog/customer-lifetime-value-ltv-ecommerce",
-        "https://kun-online.com/blog/discount-vs-bundle-profit-ecommerce"
+        "https://kun-online.com/blog/discount-vs-bundle-profit-ecommerce",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis"
       ],
       "failure_reason": null,
       "attempts": 0
@@ -1267,7 +1273,8 @@
       ],
       "internal_links_in": [
         "https://kun-online.com/blog/average-order-value-aov-ecommerce",
-        "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce"
+        "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
+        "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis"
       ],
       "failure_reason": null,
       "attempts": 0
@@ -1359,18 +1366,34 @@
       "brief": "حدد الأرقام اليومية والأسبوعية والشهرية الضرورية. الأدوات: Google Sheets، Looker Studio، أدوات BI والمنصات.",
       "new_concept": "Revenue، Orders، AOV، CAC، MER، Refund Rate، Contribution Margin.",
       "research_space": "ابحث عن أفضل Templates وأدوات Dashboard الحالية.",
-      "final_h1": null,
-      "seo_title": null,
-      "primary_keyword": null,
-      "secondary_keywords": [],
-      "search_intent": null,
-      "slug": null,
-      "url": null,
-      "status": "queued",
-      "published_date": null,
-      "word_count": null,
-      "internal_links_out": [],
-      "internal_links_in": [],
+      "final_h1": "لوحة مؤشرات المتجر الإلكتروني: اعرف بتكسب ولا بتخسر من 10 أرقام",
+      "seo_title": "لوحة مؤشرات المتجر الإلكتروني: اعرف بتكسب ولا بتخسر من 10 أرقام | مدونة كن أونلاين",
+      "primary_keyword": "لوحة مؤشرات المتجر الإلكتروني",
+      "secondary_keywords": [
+        "Dashboard التجارة الإلكترونية",
+        "مؤشرات ربحية المتجر",
+        "هامش المساهمة",
+        "MER",
+        "CAC",
+        "AOV"
+      ],
+      "search_intent": "informational",
+      "slug": "ecommerce-dashboard-profit-kpis",
+      "url": "https://kun-online.com/blog/ecommerce-dashboard-profit-kpis",
+      "status": "published",
+      "published_date": "2026-12-30",
+      "word_count": 1738,
+      "internal_links_out": [
+        "https://kun-online.com/blog/average-order-value-aov-ecommerce",
+        "https://kun-online.com/blog/break-even-roas-ecommerce",
+        "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
+        "https://kun-online.com/blog/customer-lifetime-value-ltv-ecommerce",
+        "https://kun-online.com/blog/roas-vs-profit-ecommerce"
+      ],
+      "internal_links_in": [
+        "https://kun-online.com/blog/customer-acquisition-cost-cac-ecommerce",
+        "https://kun-online.com/blog/roas-vs-profit-ecommerce"
+      ],
       "failure_reason": null,
       "attempts": 0
     },

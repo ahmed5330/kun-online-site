@@ -910,6 +910,23 @@
       "pillar": "agency",
       "intent": "commercial",
       "priority": "P1"
+    },
+    {
+      "path": "/blog/ecommerce-dashboard-profit-kpis",
+      "primary": "لوحة مؤشرات المتجر الإلكتروني",
+      "secondary": [
+        "Dashboard التجارة الإلكترونية",
+        "مؤشرات ربحية المتجر",
+        "هامش المساهمة",
+        "MER",
+        "CAC",
+        "AOV"
+      ],
+      "market": "EG+GCC",
+      "pillar": "editorial",
+      "intent": "informational",
+      "priority": "P1",
+      "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
     }
   ]
 }
