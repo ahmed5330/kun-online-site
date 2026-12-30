@@ -927,6 +927,22 @@
       "intent": "informational",
       "priority": "P1",
       "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
+    },
+    {
+      "path": "/blog/choose-ecommerce-brand-name",
+      "primary": "اختيار اسم البراند",
+      "secondary": [
+        "اسم متجر إلكتروني",
+        "فحص العلامة التجارية",
+        "حجز دومين",
+        "تسمية البراند",
+        "SEO اسم الموقع"
+      ],
+      "market": "EG+GCC",
+      "pillar": "editorial",
+      "intent": "informational",
+      "priority": "P1",
+      "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
     }
   ]
 }
