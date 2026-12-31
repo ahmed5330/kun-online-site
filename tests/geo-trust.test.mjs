@@ -218,7 +218,7 @@ test('GEO beginner guides: sources, metadata, unchanged original publication dat
  const registry=JSON.parse(read('blog/articles.json'));
  const mapped=JSON.parse(read('seo-content-map.json'));
  const cases=[
-  {slug:'what-is-ecommerce',date:'2026-08-25T20:45:12Z',words:1582,minutes:10,link:'https://sdgpulse.unctad.org/glossary/e-commerce/'},
+  {slug:'what-is-ecommerce',date:'2026-08-25T20:45:12Z',words:1581,minutes:10,link:'https://sdgpulse.unctad.org/glossary/e-commerce/'},
   {slug:'startup-budget-egypt',date:'2026-08-27',words:1741,minutes:11,link:'https://www.shopify.com/pricing'},
   {slug:'owned-vs-rented-channels',date:'2026-09-01',words:1805,minutes:11,link:'https://www.shopify.com/pricing'},
   {slug:'ecommerce-evolution-history',date:'2026-08-26T06:05:00Z',words:1614,minutes:10,link:'https://www.wto.org/english/tratop_e/ecom_e/ecom_work_programme_e.htm'}
@@ -242,6 +242,8 @@ test('GEO beginner guides: sources, metadata, unchanged original publication dat
   assert.ok(read('sitemap.xml').includes('<loc>https://kun-online.com/blog/'+q.slug+'</loc><lastmod>2026-10-28</lastmod>'));
  }
  assert.ok(!read('blog/ecommerce-evolution-history.html').includes('Amazon يقول أن 35%'),'Unsupported recommendation revenue statistic');
+ assert.doesNotMatch(read('blog/what-is-ecommerce.html'), /^\s*}\s*\n\s*<section class="related-static">/m, 'Do not expose a stray brace at the end of article content');
+ assert.match(read('blog/is-ecommerce-right-for-you.html'), /<div class="highlight-box"><h3>قاعدة القرار<\/h3>/, 'Decision note follows its H2 at the correct heading level');
 });
 
 
