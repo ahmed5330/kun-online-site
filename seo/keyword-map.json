@@ -943,6 +943,22 @@
       "intent": "informational",
       "priority": "P1",
       "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
+    },
+    {
+      "path": "/blog/branding-beyond-logo-ecommerce",
+      "primary": "بناء البراند",
+      "secondary": [
+        "الفرق بين اللوجو والبراند",
+        "الهوية البصرية",
+        "تموضع العلامة التجارية",
+        "صوت البراند",
+        "تجربة العميل"
+      ],
+      "market": "EG+GCC",
+      "pillar": "editorial",
+      "intent": "informational",
+      "priority": "P1",
+      "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
     }
   ]
 }
