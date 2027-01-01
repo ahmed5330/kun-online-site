@@ -959,6 +959,22 @@
       "intent": "informational",
       "priority": "P1",
       "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
+    },
+    {
+      "path": "/blog/ecommerce-unique-value-proposition",
+      "primary": "عرض القيمة للمتجر الإلكتروني",
+      "secondary": [
+        "الميزة التنافسية للمتجر",
+        "سبب شراء العميل",
+        "تمييز المتجر عن المنافسين",
+        "كتابة عرض القيمة",
+        "الربحية وتجربة العميل"
+      ],
+      "market": "EG+GCC",
+      "pillar": "editorial",
+      "intent": "informational",
+      "priority": "P1",
+      "notes": "Article approved editorially; search volume and keyword difficulty are unverified."
     }
   ]
 }
